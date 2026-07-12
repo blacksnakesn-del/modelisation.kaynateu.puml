@@ -1,0 +1,65 @@
+@startuml
+
+class Utilisateur{
+-id
+-nom
+-prenom
+-email
+-password
+-role
+}
+
+class Apprenant{
+-retards
+}
+
+class Gerant{
+
+}
+
+class Coach{
+
+}
+
+Utilisateur <|-- Apprenant 
+Utilisateur <|-- Gerant
+Utilisateur <|-- Coach
+
+class Campagne{
+-id
+-type
+-titre
+-montant
+-dateDebut
+-dateFin
+-etat
+}
+
+class Paiement{
+-id
+-datePaiement
+-montant
+-mode
+}
+
+class Semaine{
+-id
+-numero
+-dateDebut
+-dateFin
+-estPayee
+}
+
+class Notification{
+-id
+-message
+-date
+-lue
+}
+
+Apprenant "1" -- "1..*" Paiement
+Campagne "1" -- "1..*" Paiement
+Apprenant "1" -- "1..*" Notification
+Apprenant "1" -- "1..*" Semaine
+
+@enduml

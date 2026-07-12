@@ -1,0 +1,24 @@
+@startuml
+
+actor Gerant
+
+participant Controller
+participant CampagneModel
+participant NotificationModel
+participant Session
+
+Gerant -> Controller : Créer campagne
+
+Controller -> CampagneModel : create()
+
+CampagneModel -> Session : sauvegarder()
+
+CampagneModel --> Controller
+
+Controller -> NotificationModel : notifierTous()
+
+NotificationModel -> Session : enregistrer()
+
+Controller --> Gerant : Succès
+
+@enduml

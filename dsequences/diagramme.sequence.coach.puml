@@ -1,0 +1,28 @@
+@startuml
+
+actor Gerant
+
+boundary "Front Controler" as Vue
+control "PaiementController" as Controller
+boundary "PaiementModel" as Model
+collections "SessionManager" as Session
+
+Gerant -> Vue : Saisir paiement
+
+Vue -> Controller : enregistrer()
+
+Controller -> Model : verifierMontant()
+
+Model -> Session : enregistrerPaiement()
+
+Session --> Model
+
+Model --> Controller
+
+Controller -> Model : ventilationAutomatique()
+
+Model -> Session : miseAJourSemaines()
+
+Controller --> Vue : Confirmation
+
+@enduml

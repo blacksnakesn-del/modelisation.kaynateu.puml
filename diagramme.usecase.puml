@@ -1,0 +1,35 @@
+
+
+@startuml Diagramme de Use Case
+
+left to right direction
+
+actor Gerant as gr
+actor Coach as ch
+actor Apprenant as app
+
+package metiers {
+    usecase Dasboard  as ds
+    usecase "Faire Payement" as pay
+    usecase "Créer une Campagne" as camp
+    usecase gestion as gest
+    usecase "Mon Compte" as mncp
+    usecase Historique as ht
+    usecase Notification as ntf
+}
+
+
+gr --> ds
+gr --> gest
+gr --> camp
+gr --> pay
+gr --> ntf
+
+app --> mncp
+app --> ht
+app --> ntf
+
+ch --> ds
+
+
+@enduml

@@ -1,0 +1,24 @@
+@startuml
+
+actor Gerant
+
+boundary "Front Controller" as front
+control CampagneModel
+boundary NotificationModel
+collections Session
+
+Gerant -> front : Créer campagne
+
+front -> CampagneModel : create()
+
+CampagneModel -> Session : sauvegarder()
+
+CampagneModel --> front
+
+front -> NotificationModel : notifierTous()
+
+NotificationModel -> Session : enregistrer()
+
+front --> Gerant : Succès
+
+@enduml

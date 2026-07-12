@@ -1,0 +1,27 @@
+@startuml
+
+start
+
+:Saisie du paiement;
+
+:Vérification du montant;
+
+if (Montant valide ?) then (Oui)
+
+:Enregistrer paiement;
+
+:Ventilation automatique;
+
+:Mettre à jour les semaines;
+
+:Notifier l'apprenant;
+
+else
+
+:Afficher erreur;
+
+endif
+
+stop
+
+@enduml
